@@ -19,7 +19,7 @@ ll dfs(ll i,ll ans,ll now){
     }
     if(now >= a[i+1].first){
 
-        ll aaa=dfs(i+1,ans+a[i].second,now++);
+        ll aaa=dfs(i+1,ans+a[i].second,now+1);
         ll bbb =dfs(i+1,ans            ,now);
         ans = min(min(aaa,bbb),ans);
                     
