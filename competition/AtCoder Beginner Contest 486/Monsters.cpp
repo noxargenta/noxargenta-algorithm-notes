@@ -8,7 +8,7 @@ ll n;
 vector<pair<ll,ll>> a(7000);
 ll dfs(ll i,ll ans,ll now){
     if(i>=n){
-        return LLONG_MAX;
+        return -1;
     }
     if(i==n-1){
         if(now < a[i].first){
@@ -20,7 +20,15 @@ ll dfs(ll i,ll ans,ll now){
         ans = min ( dfs(i+1,ans+a[i].second,now++),
                     dfs(i+2,ans            ,now));
     }else {
-        ans = dfs(i+2,ans,now);
+        ll tt=dfs(i+2,ans,now);
+        if(tt == -1){
+            return ans;
+
+        }else{
+            ans = tt;
+            return ans;
+        }
+
     }
     return ans;
 };
