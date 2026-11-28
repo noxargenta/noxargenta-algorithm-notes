@@ -15,9 +15,7 @@ void solve() {
         ///111
     }
     ll tmp=1;
-    sort(a.begin(),a.end()-1,[&](auto x ,auto y){
-        return x.first<y.first;
-    });
+    
     for(ll i=0;i<n;i++){
         cout << a[i].first << " " << a[i].second <<endl;
     }
