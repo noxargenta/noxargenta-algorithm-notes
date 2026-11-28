@@ -12,15 +12,15 @@ ll dfs(ll i,ll ans,ll now){
     }
     if(i==n-1){
         if(now < a[i].first){
-            return LLONG_MAX;
+            return -1;
         }
         return ans + a[i].second;
     }
     if(now >= a[i+1].first){
         ans = min ( dfs(i+1,ans+a[i].second,now++),
-                    dfs(i+2,ans            ,now));
+                    dfs(i+1,ans            ,now));
     }else {
-        ll tt=dfs(i+2,ans,now);
+        ll tt=dfs(i+1,ans,now);
         if(tt == -1){
             return ans;
 
