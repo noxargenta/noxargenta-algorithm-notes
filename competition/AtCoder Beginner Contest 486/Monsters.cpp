@@ -7,10 +7,13 @@ using i64 = long long;
 void solve() {
     ll n;
     cin >> n;
+    cout
+    << 1 << endl;
     cout << 1 << endl;
     vector<pair<ll,ll>> a(n);
     for(ll i=0;i<n;i++){
         cin >> a[i].first >> a[i].second;
+        ///111
         ///111
     }
     ll tmp=1;
