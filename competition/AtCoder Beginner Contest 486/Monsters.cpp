@@ -31,24 +31,24 @@ void solve() {
         }
         tmp++;
     }   
-    // auto dfs = [&] (auto &self,ll i,ll ans,ll now) -> ll{
-    //     if(i==n-1){
-    //         if(now < a[i].first){
-    //             return LLONG_MAX;
-    //         }
-    //         return ans + a[i].second;
-    //     }
-    //     if(now >= a[i+1].first){
-    //         ans = min ( self(self,i+1,ans+a[i].second,now++),
-    //                     self(self,i+2,ans            ,now));
-    //     }else {
-    //         ans = self(self,i+2,ans,now);
-    //     }
-    //     return ans;
-    // };
+    auto dfs = [&] (auto &self,ll i,ll ans,ll now) -> ll{
+        if(i==n-1){
+            if(now < a[i].first){
+                return LLONG_MAX;
+            }
+            return ans + a[i].second;
+        }
+        if(now >= a[i+1].first){
+            ans = min ( self(self,i+1,ans+a[i].second,now++),
+                        self(self,i+2,ans            ,now));
+        }else {
+            ans = self(self,i+2,ans,now);
+        }
+        return ans;
+    };
 
-    //ll ans = dfs(dfs,0,0,1);
-    // cout << ans << endl;
+    ll ans = dfs(dfs,0,0,1);
+    cout << ans << endl;
 }
 
 signed main() {
