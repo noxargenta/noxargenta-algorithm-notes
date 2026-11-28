@@ -20,15 +20,7 @@ void solve() {
         }
         tmp+=a[i].first;
     }   
-    sort(a.begin(),a.end()-1,[&](auto x,auto  y){
-        return x.second<y.second;
-    }); 
-    ll m=a[n-1].first;
-    ll ans=0;
-    for(ll i=0;i<m;i++){
-        ans+=a[i].second;
-    }
-    cout << ans << endl;
+    
 }
 
 signed main() {
