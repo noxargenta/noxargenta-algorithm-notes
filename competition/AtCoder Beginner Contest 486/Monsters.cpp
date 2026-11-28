@@ -22,8 +22,12 @@ void solve() {
 
     for(ll i=0;i<n;i++){
         if(tmp<a[i].first){
-            cout << -1 << endl;
-            return;
+            continue;
+        }
+        if(i==n-1){
+            if(tmp < a[i].first){
+                cout << -1 <<endl;
+            }
         }
         tmp++;
     }   
