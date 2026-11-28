@@ -5,23 +5,27 @@ using i64 = long long;
 #define ll long long
 #define ull unsigned long long
 ll n;
+ll inf = LLONG_MAX;
 vector<pair<ll,ll>> a(7000);
 ll dfs(ll i,ll ans,ll now){
     if(i>=n){
-        return -1;
+        return inf;
     }
     if(i==n-1){
         if(now < a[i].first){
-            return -1;
+            return inf;
         }
         return ans + a[i].second;
     }
     if(now >= a[i+1].first){
-        ans = min ( dfs(i+1,ans+a[i].second,now++),
-                    dfs(i+1,ans            ,now));
+
+        ll aaa=dfs(i+1,ans+a[i].second,now++);
+        ll bbb =dfs(i+1,ans            ,now);
+        ans = min(min(aaa,bbb),ans);
+                    
     }else {
         ll tt=dfs(i+1,ans,now);
-        if(tt == -1){
+        if(tt == inf){
             return ans;
 
         }else{
