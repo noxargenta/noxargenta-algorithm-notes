@@ -20,7 +20,14 @@ void solve() {
         }
         tmp+=a[i].first;
     }   
-    
+    auto dfs = [&] (auto &self,ll i,ll ans,ll now) -> ll{
+        if(i==n-1){
+            return ans;
+        }
+        if(now >= a[i+1].first){
+            ans = min(dfs())
+        }
+    };
 }
 
 signed main() {
