@@ -16,8 +16,9 @@ void solve() {
         
         if(s[i]=='o'){
             a.push_back(i);
+            mp[i] ++ ;
         }
-        mp[i] ++ ;
+        
 
     }
     ll ans=0;
@@ -27,11 +28,21 @@ void solve() {
             ans++;
             kk=i + k;
             while(mp[kk]==1){
-                kk += k;
                 mp[kk]--;
+                kk += k;
+                // cout << "deb" <<endl;
+                // for(ll i=0;i<n;i++){
+                //     cout << mp[i];
+                // }
+                // cout << endl;
+                // cout << "deb" <<endl;
             }
         }
     }
+
+    
+
+    cout << ans << endl;
 }
 
 signed main() {
