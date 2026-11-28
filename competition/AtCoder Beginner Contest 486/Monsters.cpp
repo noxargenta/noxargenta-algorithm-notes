@@ -13,21 +13,34 @@ void solve() {
 
     }
     ll tmp=1;
+    sort(a.begin(),a.end()-1,[&](auto x ,auto y){
+        return x.first<y.first;
+    });
+    for(ll i=0;i<n;i++){
+        cout << a[i].first << " " << a[i].second <<endl;
+    }
+
     for(ll i=0;i<n;i++){
         if(tmp<a[i].first){
             cout << -1 << endl;
             return;
         }
-        tmp+=a[i].first;
+        tmp++;
     }   
     auto dfs = [&] (auto &self,ll i,ll ans,ll now) -> ll{
         if(i==n-1){
             return ans;
         }
         if(now >= a[i+1].first){
-            ans = min(dfs(self,i+1,ans,now),dfs(self,i+2,));
+            ans = min ( self(self,i+1,ans+a[i].second,now+1),
+                        self(self,i+2,ans            ,now));
+        }else {
+            ans = self(self,i+2,ans,now);
         }
     };
+
+    ll ans = dfs(dfs,0,0,1);
+    cout << ans << endl;
 }
 
 signed main() {
