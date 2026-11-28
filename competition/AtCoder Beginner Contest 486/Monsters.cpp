@@ -25,7 +25,7 @@ void solve() {
             return ans;
         }
         if(now >= a[i+1].first){
-            ans = min(dfs())
+            ans = min(dfs(self,i+1,ans,now),dfs(self,i+2,));
         }
     };
 }
