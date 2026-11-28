@@ -7,20 +7,28 @@ using i64 = long long;
 void solve() {
     ll n;
     cin >> n;
-    vector<ll> a(n+1);
-    vector<ll> b(n+1);
+    vector<pair<ll,ll>> a(n);
     for(ll i=0;i<n;i++){
-        cin >> a[i] >> b[i] ;
+        cin >> a[i].first >> a[i].second;
 
     }
     ll tmp=1;
     for(ll i=0;i<n;i++){
-        if(tmp<a[i]){
+        if(tmp<a[i].first){
             cout << -1 << endl;
+            return;
         }
-        tmp+=a[i];
+        tmp+=a[i].first;
     }   
-    
+    sort(a.begin(),a.end()-1,[&](auto x,auto  y){
+        return x.second<y.second;
+    }); 
+    ll m=a[n-1].first;
+    ll ans=0;
+    for(ll i=0;i<m;i++){
+        ans+=a[i].second;
+    }
+    cout << ans << endl;
 }
 
 signed main() {
