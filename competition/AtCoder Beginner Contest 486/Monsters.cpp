@@ -10,13 +10,23 @@ void solve() {
     ll n;
     cin >> n;
     vector<ll> L(n+1),P(n+1);
-    for(ll i=0;i<n;i++){
+    for(ll i=1;i<=n;i++){
         cin >> L[i] >> P[i];
     }
     dp[0][0] = 0;
     for(ll i=1;i<n;i++){
         for(ll j=0;j<i;j++){
-            
+            if(dp[i-1][j] == INF){
+                continue;
+
+            }
+
+            dp[i][j] = min(dp[i][j],dp[i-1][j]);
+
+
+            if(j>=L[i]){
+                dp[i][j]
+            }
         }
     }
 }
