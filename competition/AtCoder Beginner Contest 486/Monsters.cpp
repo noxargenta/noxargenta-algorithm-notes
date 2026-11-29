@@ -26,12 +26,21 @@ void solve() {
 
             if(j+1>=L[i]){
                 dp[i][j+1] = min(dp[i][j+1],
-                dp[i-1][j] + P[i-1]);
+                dp[i - 1][j] + P[i]);
             }
         }
     }
     ll ans = INF;
-    
+    for(ll j=0;j<n;j++){
+        if(j+1 >= L[n] && dp[n-1][j]!=INF){
+            ans = min(ans,dp[n-1][j] + P[n]);
+        }
+    }
+    if(ans ==INF){
+        cout << "-1\n";
+    }else {
+        cout << ans << endl;
+    }
 }
 
 signed main() {
