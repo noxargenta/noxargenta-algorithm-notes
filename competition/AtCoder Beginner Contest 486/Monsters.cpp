@@ -25,7 +25,8 @@ void solve() {
 
 
             if(j>=L[i]){
-                dp[i][j]
+                dp[i][j] = min(dp[i][j],
+                dp[i-1][j] + P[i-1]);
             }
         }
     }
