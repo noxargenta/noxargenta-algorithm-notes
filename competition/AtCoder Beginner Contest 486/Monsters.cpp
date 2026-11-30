@@ -23,7 +23,6 @@ void solve() {
 
             dp[i][j] = min(dp[i][j],dp[i-1][j]);
 
-
             if(j+1>=L[i]){
                 dp[i][j+1] = min(dp[i][j+1],
                 dp[i - 1][j] + P[i]);
