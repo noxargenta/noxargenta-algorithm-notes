@@ -3,9 +3,9 @@ using namespace std;
 
 int cycle[8] = {4, 16, 37, 58, 89, 145, 42, 20};
 
-// 求下一晚的数
-long long nextValue(long long x) {
-    long long sum = 0;
+// 求各位数字的平方和
+int nextValue(int x) {
+    int sum = 0;
     while (x > 0) {
         int digit = x % 10;
         sum += digit * digit;
@@ -14,13 +14,12 @@ long long nextValue(long long x) {
     return sum;
 }
 
-// 计算这个数属于哪一组
-int getGroup(long long x) {
+// 返回所属组，0~7 对应循环的不同相位，8 对应最终到达 1
+int getGroup(int x) {
     int steps = 0;
 
     while (true) {
         if (x == 1) return 8;
-        if (x == 0) return 9;
 
         for (int i = 0; i < 8; ++i) {
             if (x == cycle[i]) {
@@ -37,28 +36,27 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int n;
-    cin >> n;
+    int t;
+    cin >> t;
 
-    long long count[10] = {};
-    long long answer = 0;
+    while (t--) {
+        int n;
+        cin >> n;
 
-    for (int i = 0; i < n; ++i) {
-        string s;
-        cin >> s;
+        long long count[9] = {};
+        long long answer = 0;
 
-        // 所有数统一先变换一次，避免初始数过大
-        long long x = 0;
-        for (char c : s) {
-            int digit = c - '0';
-            x += digit * digit;
+        for (int i = 0; i < n; ++i) {
+            int x;
+            cin >> x;
+
+            int group = getGroup(x);
+            answer += count[group];
+            ++count[group];
         }
 
-        int group = getGroup(x);
-        answer += count[group];
-        ++count[group];
+        cout << answer << '\n';
     }
 
-    cout << answer << '\n';
     return 0;
 }
