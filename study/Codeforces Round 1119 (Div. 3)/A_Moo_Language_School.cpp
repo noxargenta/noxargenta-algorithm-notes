@@ -13,8 +13,11 @@ void solve() {
     ll last = 0;
     ll ans=0;
     for(ll i=0;i<s.length();i++){
-        if(ok==0 && i / k !=last){
-            ans++;
+        if(i / k !=last){
+            if(ok==1){
+            }else {
+                ans++;
+            }
             last++;
             ok=0;
         }
