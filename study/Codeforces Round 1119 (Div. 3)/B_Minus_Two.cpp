@@ -10,17 +10,21 @@ void solve() {
     vector<ll> a(n+1);
     ll cnt0=0;
     ll cnt1=0;
+    ll cnt2=0;
     for(ll i=0;i<n;i++){
         cin >> a[i];
         // cout << "a[]" << a[i] <<endl;
-        a[i]%=2;
-        if(a[i]==1){
-            cnt1++;
+        if(a[i]%2==0){
+            if((a[i]/2) %2==1){
+                cnt2++;
+            }else {
+                cnt0++;
+            }
         }else {
-            cnt0++;
+            cnt1++;
         }
     }
-    cout << cnt0 << " " << cnt1 << endl;
+    // cout << cnt0 << " " << cnt1 << endl;
     cout << max(cnt1,cnt0) <<endl;
 }
 
