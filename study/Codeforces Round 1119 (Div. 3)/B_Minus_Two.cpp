@@ -25,7 +25,7 @@ void solve() {
         }
     }
     // cout << cnt0 << " " << cnt1 << endl;
-    cout << max(cnt1,cnt0) <<endl;
+    cout << max(cnt1,max(cnt0,cnt2)) <<endl;
 }
 
 signed main() {
