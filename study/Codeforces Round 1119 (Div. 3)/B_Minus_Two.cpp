@@ -12,8 +12,9 @@ void solve() {
     ll cnt1=0;
     for(ll i=0;i<n;i++){
         cin >> a[i];
+        // cout << "a[]" << a[i] <<endl;
         a[i]%=2;
-        if(a[1]==1){
+        if(a[i]==1){
             cnt1++;
         }else {
             cnt0++;
