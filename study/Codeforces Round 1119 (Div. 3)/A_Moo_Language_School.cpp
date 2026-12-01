@@ -12,6 +12,9 @@ void solve() {
     bool ok=0;
     ll last = 0;
     ll ans=0;
+    if(n%k==0){
+        s+='1';
+    }
     for(ll i=0;i<s.length();i++){
         if(i / k !=last){
             if(ok==1){
