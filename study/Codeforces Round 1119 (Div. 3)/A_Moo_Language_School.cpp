@@ -5,7 +5,25 @@ using i64 = long long;
 #define ll long long
 #define ull unsigned long long
 void solve() {
-    ll      `   
+    ll n,k;
+    cin >> n >> k;
+    string s;
+    cin >> s;
+    bool ok=0;
+    ll last = 0;
+    ll ans=0;
+    for(ll i=0;i<s.length();i++){
+        if(ok==0 && i / k !=last){
+            ans++;
+            last++;
+            ok=0;
+        }
+        
+        if(s[i]=='0'){
+            ok=1;
+        }
+    }
+    cout << ans << endl;
 }
 
 signed main() {
