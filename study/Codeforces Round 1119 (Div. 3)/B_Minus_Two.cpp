@@ -20,6 +20,7 @@ void solve() {
             cnt0++;
         }
     }
+    cout << cnt0 << " " << cnt1 << endl;
     cout << max(cnt1,cnt0) <<endl;
 }
 
