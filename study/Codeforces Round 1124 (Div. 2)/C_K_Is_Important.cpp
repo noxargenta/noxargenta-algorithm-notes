@@ -9,21 +9,22 @@ void solve() {
     cin >> n>> k;
     ll x;
 
-    ll tol=0;
+    ll ans=0;
     vector<ll> a(n+1);
     for(auto &b:a){
         cin >> x;
         b=x;
-        tol += x;
 
     }
     ll jian=0;
     for(ll i=k;i<=n-k+1;i++){
-        jian += a[i];
+        ans += a[i];
     }
-    for(ll i=1;i<=k-1;i++){
-        
+    ll maxx=min(k,n-k+1);
+    for(ll i=1;i<maxx;i++){
+        ans += max(a[i],a[n-i+1]);
     }
+    cout << ans << endl;
 }
 
 signed main() {
@@ -31,7 +32,7 @@ signed main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int _ = 1;
-    // cin >> _;
+    cin >> _;
     while(_--) {
         solve();
     }
