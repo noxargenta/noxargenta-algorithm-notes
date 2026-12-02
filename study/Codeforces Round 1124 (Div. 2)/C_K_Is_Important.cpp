@@ -16,7 +16,6 @@ void solve() {
         b=x;
 
     }
-    ll jian=0;
     for(ll i=k;i<=n-k+1;i++){
         ans += a[i];
     }
