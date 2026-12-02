@@ -11,16 +11,15 @@ void solve() {
 
     ll ans=0;
     vector<ll> a(n+1);
-    for(auto &b:a){
-        cin >> x;
-        b=x;
+    for(ll i=1;i<=n;i++){
+        cin >> a[i];
 
     }
     for(ll i=k;i<=n-k+1;i++){
         ans += a[i];
     }
-    ll maxx=min(k,n-k+1);
-    for(ll i=1;i<maxx;i++){
+    ll maxx=min(k-1,n-k+1);
+    for(ll i=1;i<=maxx;i++){
         ans += max(a[i],a[n-i+1]);
     }
     cout << ans << endl;
