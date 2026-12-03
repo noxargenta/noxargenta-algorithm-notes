@@ -37,8 +37,12 @@ void solve() {
         ll now=0;
         for(ll i=0;i<n;i++){
             maxxxxxx=0;
-            
-            now+=ret_snum(s[i]);
+            ll cur = ret_snum(s[i]);
+            if(cur==LLONG_MAX){
+                cout << -1 << endl;
+                return ;
+            }
+            now+=cur;
         }
         ans = min(ans,now);
         it=it.substr(1) + it[0];
