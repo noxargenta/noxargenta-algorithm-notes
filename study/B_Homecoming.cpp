@@ -19,10 +19,12 @@ void solve() {
     ll now=0;
     char las = s.back();
     for(ll i=n-1;i>0;i--){
-        if(s[i]!=las && i!=n-2){
+        if(s[i]!=las && i!=n-1){
             now+=mp[s[i+1]];
         }
-        
+        if(now>p){
+            cout << 
+        }
     }
 }
 
