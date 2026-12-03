@@ -18,14 +18,17 @@ void solve() {
     ll ans = -LLONG_MAX;
     ll now=0;
     char las = s.back();
-    for(ll i=n-1;i>0;i--){
+    for(ll i=n-1;i>=0;i--){
         if(s[i]!=las && i!=n-1){
             now+=mp[s[i+1]];
         }
         if(now>p){
-            cout << 
+            cout << i+1 << endl;
+            return;
         }
+        las = s[i];
     }
+    cout << 1 << endl;
 }
 
 signed main() {
