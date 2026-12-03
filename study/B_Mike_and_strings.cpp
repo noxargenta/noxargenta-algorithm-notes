@@ -33,10 +33,11 @@ void solve() {
     m = s[0].length();
     it = s[0];
     ll ans=LLONG_MAX;
-    for(ll i=0;i<=n;i++){
+    for(ll i=0;i<=m;i++){
         ll now=0;
         for(ll i=0;i<n;i++){
             maxxxxxx=0;
+            
             now+=ret_snum(s[i]);
         }
         ans = min(ans,now);
