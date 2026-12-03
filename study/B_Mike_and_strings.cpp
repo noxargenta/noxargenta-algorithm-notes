@@ -1,5 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
+using namespace string_literals;
 
 int main() {
     ios::sync_with_stdio(false);
@@ -8,28 +9,47 @@ int main() {
     int n;
     cin >> n;
 
-    vector<string> s(n);
-    for (auto &str : s) cin >> str;
+    vector<string> strings(n);
+    for (string& s : strings) {
+        cin >> s;
+    }
 
-    string target = s[0];
-    int m = target.size();
-    for (auto &str : s) str += str;
+    string target = strings[0];
+    int length = target.size();
 
-    int ans = INT_MAX;
-    for (int i = 0; i < m; i++) {
-        int sum = 0;
-        for (const auto &str : s) {
-            auto pos = str.find(target);
-            if (pos == string::npos) {
+    // 拼接自身，使所有循环移位都成为它的子串。
+    // 例如 abcdabcd 包含 abcd、bcda、cdab、dabc。
+    for (string& s : strings) {
+        s += s;
+    }
+
+    int answer = INT_MAX;
+
+    // 枚举第一个字符串的所有循环移位，作为最终目标。
+    for (int i = 0; i < length; i++) {
+        int totalMoves = 0;
+
+        for (const string& s : strings) {
+            // 目标第一次出现的下标，就是最少左移次数。
+            // 例如 cdab 在 abcdabcd 中的下标为 2。
+            auto position = s.find(target);
+
+            // 找不到说明无法通过循环移位得到目标。
+            // 所有候选目标互为循环移位，因此整道题无解。
+            if (position == string::npos) {
                 cout << -1 << '\n';
                 return 0;
             }
-            sum += static_cast<int>(pos);
+
+            totalMoves += static_cast<int>(position);
         }
-        ans = min(ans, sum);
+
+        answer = min(answer, totalMoves);
+
+        // 左移一次，得到下一个候选目标。
         target = target.substr(1) + target[0];
     }
 
-    cout << ans << '\n';
+    cout << answer << '\n';
     return 0;
 }
