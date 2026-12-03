@@ -15,20 +15,24 @@ void solve() {
     map<char,ll> mp;
     mp['A'] = a;
     mp['B'] = b;
-    ll ans = -LLONG_MAX;
+    ll ans = n;
     ll now=0;
     char las = s.back();
     for(ll i=n-1;i>=0;i--){
         if(s[i]!=las && i!=n-1){
             now+=mp[s[i+1]];
+            
+            if(now>p){
+                cout << ans << endl;
+                return;
+            }else {
+                ans = i+1;
+            }
         }
-        if(now>p){
-            cout << i+1 << endl;
-            return;
-        }
+
         las = s[i];
     }
-    cout << 1 << endl;
+    cout << ans << endl;
 }
 
 signed main() {
