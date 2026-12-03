@@ -41,7 +41,7 @@ int main() {
                 return 0;
             }
 
-            totalMoves += static_cast<int>(position);
+            totalMoves += auto(position);
         }
 
         answer = min(answer, totalMoves);
