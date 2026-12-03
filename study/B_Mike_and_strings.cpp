@@ -7,30 +7,45 @@ using i64 = long long;
 
 ll n;
 string it;
+
+ll m;
+ll maxxxxxx=0;
 ll ret_snum(string s){
+
     ll ans=0;
     while(it!=s){
-        s=s.substr(n-1,1) + s[0];
+        if(maxxxxxx>m){
+            return LLONG_MAX;
+        }
+        s=s.substr(1) + s[0];
         ans++;
+        maxxxxxx++;
     }
     return ans;
 }
+
 void solve() {
     cin >> n;
     vector<string> s(n);
     for(ll i=0;i<n;i++){
         cin >> s[i];
     }
+    m = s[0].length();
     it = s[0];
-    ll ans=0;
+    ll ans=LLONG_MAX;
     for(ll i=0;i<=n;i++){
         ll now=0;
         for(ll i=0;i<n;i++){
+            maxxxxxx=0;
             now+=ret_snum(s[i]);
         }
         ans = min(ans,now);
-        it=it.substr(n-1,1) + it[0];
+        it=it.substr(1) + it[0];
 
+    }
+    if(ans == LLONG_MAX){
+        cout << -1 << endl;
+        return ;
     }
     cout << ans << endl;
 }
