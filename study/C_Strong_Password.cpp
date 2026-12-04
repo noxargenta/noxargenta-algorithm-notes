@@ -25,7 +25,7 @@ void solve() {
                 cout << "YES\n";
                 return ;
             }
-            nextpos = max(pos,x+1);
+            nextpos = max(pos,x+1); 
         }
         pos = nextpos;
     }
