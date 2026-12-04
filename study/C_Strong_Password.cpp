@@ -13,12 +13,12 @@ void solve() {
     cin >> l >> r;
     ll pos=0;
     for(ll i=0;i<n;i++){
-        ll lef = s[i] - '0';
-        ll rig = s[i] - '0';
+        ll lef = l[i] - '0';
+        ll rig = r[i] - '0';
         ll x=pos;
         for(;x<s.length();x++){
             ll val = s[x]-'0';
-            if(val > lef && val < rig){
+            if(val >= lef && val <= rig){
                 pos = max(pos,x);
                 break;
             }
