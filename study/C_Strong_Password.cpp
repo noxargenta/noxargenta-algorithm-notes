@@ -25,11 +25,11 @@ void solve() {
                 cout << "YES\n";
                 return ;
             }
-            nextpos = max(pos,x);
+            nextpos = max(pos,x+1);
         }
         pos = nextpos;
     }
-    if(pos = s.length()){
+    if(pos ==s.length()){
         cout << "YES\n";
         return ;
     }
