@@ -15,19 +15,23 @@ void solve() {
     for(ll i=0;i<n;i++){
         ll lef = l[i] - '0';
         ll rig = r[i] - '0';
-        ll x=pos;
-        for(;x<s.length();x++){
-            ll val = s[x]-'0';
-            if(val >= lef && val <= rig){
-                pos = max(pos,x);
-                break;
+        ll nextpos = pos;
+        for(ll dig = lef;dig <= rig; dig++){
+            ll x=pos;
+            while(x < s.length() && s[x] - '0'!=dig){
+                x++;
             }
+            if(x==s.length()){
+                cout << "YES\n";
+                return ;
+            }
+            nextpos = max(pos,x);
         }
-
-        if(x == s.length()){
-            cout << "YES\n";
-            return;
-        }
+        pos = nextpos;
+    }
+    if(pos = s.length()){
+        cout << "YES\n";
+        return ;
     }
     cout << "NO\n";
 }
