@@ -12,7 +12,7 @@ void solve() {
     string l,r;
     cin >> l >> r;
     ll pos=0;
-    for(ll i=0;i<n;i++){
+    for(ll i=0;i<n && pos<n;i++){
         ll lef = l[i] - '0';
         ll rig = r[i] - '0';
         ll nextpos = pos;
@@ -29,7 +29,7 @@ void solve() {
         }
         pos = nextpos;
     }
-    if(pos ==s.length()){
+    if(pos >= s.length()){
         cout << "YES\n";
         return ;
     }
