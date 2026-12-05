@@ -66,7 +66,15 @@ ll dfs2(ll x,ll y,ll ans){
         xx > n || yy > n){
             continue;
         }
-        
+        if(ans % 2==1){
+            if(g[xx][yy] >= g[x][y]){
+                continue;
+            }
+        }else {
+            if(g[xx][yy] <= g[x][y]){
+                continue;
+            }
+        }
         vis[xx][yy]=0;
     }
     return -1;
