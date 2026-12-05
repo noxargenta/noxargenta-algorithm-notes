@@ -7,17 +7,19 @@ using i64 = long long;
 void solve() {
     ll a,b;
     cin >> a >> b;
-    ll ans=0;
+    ll ans=a;
     if(a*2 <= b){
         cout << -1 << endl;
         return ;
     }
     for(ll i=1;i<=10;i++){
-        ans = ans *2 + a;
-        b*=2;
         if(ans >= b){
             cout << i << endl;
+            return;
         }
+        ans = ans *2 + a;
+        b*=2;
+        
     }
     
 }
