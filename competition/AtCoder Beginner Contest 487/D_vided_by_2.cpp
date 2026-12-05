@@ -8,15 +8,19 @@ void solve() {
     double a,b;
     cin >> a >> b;
     double ans=0;
+    if(a*2 <= b){
+        cout << -1 << endl;
+        return ;
+    }
     for(ll i=1;i<1000000;i++){
         ans+=a;
         a/=2.0;
-        if(ans-b>0.00001){
+        if(ans-b>0.0000000001){
             cout << i <<endl;
             return;
         }
     }
-    cout << -1 << endl;
+    
 }
 
 signed main() {
