@@ -18,7 +18,7 @@ void solve() {
     for(ll i=1;i<=n-2;i++){
         ll x=pre[i];
         ll sum = pre[n] - pre[i];
-        
+        ll y=
     }
 }
 
