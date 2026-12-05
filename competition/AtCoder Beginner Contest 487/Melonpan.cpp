@@ -7,8 +7,7 @@ using i64 = long long;
 ll inf= LLONG_MAX;
 ll g[600][600];
 bool vis[600][600];
-
-    ll n;
+ll n;
 ll dx[]={1,0,-1,0};
 ll dy[]={0,1,0,-1};
 ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
@@ -21,15 +20,17 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
         }
         if(ji){
             if(g[xx][yy] >= lastji){
-                return LLONG_MAX;
+                continue;
             }
             ans++;
             ji ^=1;
+            
+
             lastji = g[xx][yy];
             
         }else {
             if(g[xx][yy]>=lastou){
-                return LLONG_MAX;
+                continue;
             }
             ans++;
             ji^=1;
@@ -39,6 +40,7 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
             return ans+1;
 
         }
+        vis[xx][yy] = 1;
         return min(dfs(xx,yy,lastji,lastou,ji,ans),ans);
     }
 }
