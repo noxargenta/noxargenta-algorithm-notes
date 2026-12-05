@@ -24,12 +24,14 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
             }
             vis[xx][yy] = 1;
             dfs(xx,yy,g[xx][yy],lastou,ji^1,ans+1);
+            vis[xx][yy]=0;
         }else {
             if(g[xx][yy]>=lastou){
                 continue;
             }
             vis[xx][yy] = 1;
             dfs(xx,yy,lastji,lastou,ji^1,ans+1);
+            vis[xx][yy]=0;
         }
         if(xx==n && yy==n){
             return ans+1;
