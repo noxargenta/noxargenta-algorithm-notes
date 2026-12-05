@@ -24,8 +24,15 @@ void solve() {
             if(sum==0){
                 ans+=n-i-1;
             }
+            continue;
         }
+        if(sum%(1+x)!=0)continue;
+
+        ll y=sum/(x+1);
+        ans+=mp[pre[n]-y];
+
     }
+    cout << ans << endl;
 }
 
 signed main() {
