@@ -18,7 +18,9 @@ void solve() {
     }
     vector<pair<ll,ll>> cul;
     for(ll i=0;i<n;i++){
-        for()
+        for(ll j=x[i]-r[i];j<=x[i]+r[i];j++){
+            
+        }
     }
 
 }
