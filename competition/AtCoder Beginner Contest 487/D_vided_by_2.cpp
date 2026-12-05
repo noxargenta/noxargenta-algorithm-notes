@@ -15,7 +15,9 @@ void solve() {
     for(ll i=1;i<=10;i++){
         ans = ans *2 + a;
         b*=2;
-        
+        if(ans >= b){
+            cout << i << endl;
+        }
     }
     
 }
