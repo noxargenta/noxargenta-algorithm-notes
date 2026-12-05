@@ -12,7 +12,9 @@ void solve() {
         cout << -1 << endl;
         return ;
     }
-    for(ll i=1;i<1000000;i++){
+    for(ll i=1;i<=10;i++){
+        ans = ans *2 + a;
+        b*=2;
         
     }
     
