@@ -4,6 +4,7 @@ using i64 = long long;
 #define endl '\n'
 #define ll long long
 #define ull unsigned long long
+//y=sum/(1+x);
 void solve() {
     ll n;
     cin >> n;
@@ -19,7 +20,11 @@ void solve() {
         mp[pre[i+1]]++;
         ll x=pre[i];
         ll sum=pre[n]-pre[i];
-        if(x)
+        if(1+x==0){
+            if(sum==0){
+                ans+=n-i-1;
+            }
+        }
     }
 }
 
