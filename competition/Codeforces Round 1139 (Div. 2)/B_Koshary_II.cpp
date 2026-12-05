@@ -9,34 +9,7 @@ using i64 = long long;
 void solve() {
     ll a,b;
     cin >> a >> b;
-    ll tmp = a;
-
-    ll maxx=2* a/3;
-    a%=3;
-    maxx+= 2*a/4;
-    a%=4;
-    maxx +=2*a/5;
-    a%=5;
-    if(a!=0){
-        maxx++;
-    }
-    ll minn=0;
-    a=tmp;
-    minn+=2*a/5;
-    a%=5;
-    minn +=2*a/4;
-    a%=4;
-    minn +=2*a/3;
-    a%=3;
-    if(a!=0){
-        minn++;
-    }
-
-   if(maxx > b && minn > b){
-        cout << "YES\n";
-   }else if(maxx <= b && minn <= b){
-        cout << "NO\n";
-   }
+    
 }
 
 signed main() {
