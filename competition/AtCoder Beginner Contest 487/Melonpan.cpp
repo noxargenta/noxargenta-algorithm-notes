@@ -22,21 +22,19 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
             if(g[xx][yy] >= lastji){
                 continue;
             }
-            lastji = g[xx][yy];
-            
+            vis[xx][yy] = 1;
+            dfs(xx,yy,g[xx][yy],lastou,ji^1,ans+1);
         }else {
             if(g[xx][yy]>=lastou){
                 continue;
             }
-            lastou = g[xx][yy];
+            vis[xx][yy] = 1;
+            dfs(xx,yy,lastji,lastou,ji^1,ans+1);
         }
         if(xx==n && yy==n){
             return ans+1;
         }
-        ans++;
-        ji^=1;
-        vis[xx][yy] = 1;
-        dfs(xx,yy,lastji,lastou,ji,ans);
+        
     }
 }
 void solve() {
