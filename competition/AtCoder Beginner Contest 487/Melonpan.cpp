@@ -7,13 +7,24 @@ using i64 = long long;
 ll g[600][600];
 bool vis[600][600];
 
+    ll n;
 ll dx[]={1,0,-1,0};
 ll dy[]={0,1,0,-1};
-ll dfs(ll x,ll y,ll lastji,ll lastou,ll ji){
-    
+ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
+    for(ll i=0;i<4;i++){
+        ll xx=x+dx[i];
+        ll yy=y+dy[i];
+        if(vis[xx][yy] || xx < 1 || yy < 1 || 
+        xx > n || yy > n){
+            continue;
+        }
+        if(ji){
+            
+        }
+
+    }
 }
 void solve() {
-    ll n;
     cin >> n;
     memset(vis,0,sizeof(vis));
     for(ll i=1;i<=n;i++){
@@ -21,7 +32,8 @@ void solve() {
             cin >> g[i][j];
         }
     }
-    dfs(1,1,g[1][1],g[])
+    vis[1][1]=1;
+    dfs(1,1,g[1][1],LLONG_MAX,1,0);
 }
 
 signed main() {
