@@ -5,7 +5,17 @@ using i64 = long long;
 #define ll long long
 #define ull unsigned long long
 void solve() {
-    
+    string s;
+    cin >> s;
+    char last=s[0];
+    ll ans=0;
+    for(auto x : s){
+        if(last !=x){
+            break;
+        }
+        ans++;
+    }
+    cout << ans << endl;
 }
 
 signed main() {
@@ -13,7 +23,7 @@ signed main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int _ = 1;
-    // cin >> _;
+    cin >> _;
     while(_--) {
         solve();
     }
