@@ -19,31 +19,25 @@ void solve() {
     vector<pair<ll,ll>> cul;
     for(ll i=0;i<n;i++){
         for(ll j=x[i]-r[i];j<=x[i]+r[i];j++){
-            ll k=1;
-            for(;k<=r[i];k++){
-                if(k*k + abs(j-x[i]) * abs(j-x[i]) >r[i]*r[i]){
-                    k--;
-                    break;
-                }
-            }
+            ll k = sqrtl(r[i]*r[i] - (j-x[i])*(j-x[i]));
             cul.push_back({j,k});
 
         }
     }
     sort(cul.begin(),cul.end());
-    ll last=-1;
+    ll last=cul[0].first;
     ll maxx=0;
     ll ans=0;
     for(auto x : cul){
         if(last != x.first ){
-            ans += maxx;
+            ans += 2 * maxx + 1;
             last = x.first;
             maxx = x.second;
             continue;
         }
         maxx = x.second;
     }
-    ans+=maxx;
+    ans += 2*maxx  +  1;
     cout << ans << endl; 
 
 }
