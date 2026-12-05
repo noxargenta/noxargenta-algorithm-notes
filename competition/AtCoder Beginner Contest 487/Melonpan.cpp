@@ -27,8 +27,19 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
             ji ^=1;
             lastji = g[xx][yy];
             
+        }else {
+            if(g[xx][yy]>=lastou){
+                return LLONG_MAX;
+            }
+            ans++;
+            ji^=1;
+            lastou = g[xx][yy];
         }
+        if(xx==n && yy==n){
+            return ans+1;
 
+        }
+        return min(dfs(xx,yy,lastji,lastou,ji,ans),ans);
     }
 }
 void solve() {
@@ -40,7 +51,8 @@ void solve() {
         }
     }
     vis[1][1]=1;
-    dfs(1,1,g[1][1],LLONG_MAX,1,0);
+    dfs(1,1,g[1][1],LLONG_MAX,0,1);
+
 }
 
 signed main() {
