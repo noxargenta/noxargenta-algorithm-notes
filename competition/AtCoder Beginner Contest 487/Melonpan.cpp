@@ -38,10 +38,9 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
         }
         if(xx==n && yy==n){
             return ans+1;
-
         }
         vis[xx][yy] = 1;
-        return min(dfs(xx,yy,lastji,lastou,ji,ans),ans);
+        dfs(xx,yy,lastji,lastou,ji,ans);
     }
 }
 void solve() {
