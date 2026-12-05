@@ -31,7 +31,21 @@ void solve() {
         }
     }
     sort(cul.begin(),cul.end());
-    
+    ll last=-1;
+    ll maxx=0;
+    ll ans=0;
+    for(auto x : cul){
+        if(last != x.first ){
+            ans += maxx;
+            last = x.first;
+            maxx = x.second;
+            continue;
+        }
+        maxx = x.second;
+    }
+    ans+=maxx;
+    cout << ans << endl; 
+
 }
 
 signed main() {
