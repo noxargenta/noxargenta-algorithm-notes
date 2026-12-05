@@ -14,6 +14,13 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
     for(ll i=0;i<4;i++){
         ll xx=x+dx[i];
         ll yy=y+dy[i];
+        
+        if(xx==n && yy==n){
+            if((ji && g[xx][yy]>=lastji) ||(!ji && g[xx][yy]>=lastou)){
+                return -1;
+            }
+            return ans+1;
+        }
         if(vis[xx][yy] || xx < 1 || yy < 1 || 
         xx > n || yy > n){
             continue;
@@ -30,11 +37,8 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
                 continue;
             }
             vis[xx][yy] = 1;
-            dfs(xx,yy,lastji,lastou,ji^1,ans+1);
+            dfs(xx,yy,lastji,g[xx][yy],ji^1,ans+1);
             vis[xx][yy]=0;
-        }
-        if(xx==n && yy==n){
-            return ans+1;
         }
         
     }
