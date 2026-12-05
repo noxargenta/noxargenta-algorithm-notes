@@ -5,9 +5,9 @@ using i64 = long long;
 #define ll long long
 #define ull unsigned long long
 void solve() {
-    ll a,b;
+    double a,b;
     cin >> a >> b;
-    if(a>b){
+    if(a*2.54-b>0){
         cout << "A\n";
     }else {
         cout << "B\n";
