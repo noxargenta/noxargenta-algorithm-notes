@@ -85,6 +85,9 @@ ll dfs2(ll x,ll y,ll ans){
             return -1;
         }
     }
+    if(best == inf){
+        return -1;
+    }
     return best;
 }
 void solve() {
