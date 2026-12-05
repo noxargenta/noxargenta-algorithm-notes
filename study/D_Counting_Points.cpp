@@ -20,7 +20,7 @@ void solve() {
     for(ll i=0;i<n;i++){
         for(ll j=x[i]-r[i];j<=x[i]+r[i];j++){
             for(ll k=1;k<=r[i];k++){
-                
+                if(k*k + abs(j-x[i]) * abs(j-x[i]) >r[i]*r[i])
             }
         }
     }
