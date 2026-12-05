@@ -82,7 +82,7 @@ ll dfs2(ll x,ll y,ll ans){
             best = min(best,res);
         } 
         if(best == inf){
-            best = -1;
+            return -1;
         }
     }
     return best;
