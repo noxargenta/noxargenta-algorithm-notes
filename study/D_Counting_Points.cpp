@@ -8,7 +8,18 @@ void solve() {
     ll n,m;
     cin >>n >> m;
     vector<ll> x(n);
-    
+    vector<ll> r(n);
+    for(ll i=0;i<n;i++){
+        cin >> x[i];
+    }
+    for(ll i=0;i<n;i++){
+        cin >> r[i];
+
+    }
+    vector<pair<ll,ll>> cul;
+    for(ll i=0;i<n;i++){
+        for()
+    }
 
 }
 
