@@ -9,11 +9,15 @@ void solve() {
     cin >> n;
     vector<ll> a(n+1);
     vector<ll> pre(n+1,0);
+    map<ll,ll> mp;
     for(ll i=0;i<n;i++){
         cin >> a[i];
         pre[i] = pre[i-1] + a[i];
+        mp[pre[i]]=i;
     }
     for(ll i=1;i<=n-2;i++){
+        ll x=pre[i];
+        ll sum = pre[n] - pre[i];
         
     }
 }
