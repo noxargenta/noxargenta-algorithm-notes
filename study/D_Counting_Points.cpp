@@ -21,12 +21,17 @@ void solve() {
         for(ll j=x[i]-r[i];j<=x[i]+r[i];j++){
             ll k=1;
             for(;k<=r[i];k++){
-                if(k*k + abs(j-x[i]) * abs(j-x[i]) >r[i]*r[i]);
+                if(k*k + abs(j-x[i]) * abs(j-x[i]) >r[i]*r[i]){
+                    k--;
+                    break;
+                }
             }
-            
+            cul.push_back({j,k});
+
         }
     }
-
+    sort(cul.begin(),cul.end());
+    
 }
 
 signed main() {
