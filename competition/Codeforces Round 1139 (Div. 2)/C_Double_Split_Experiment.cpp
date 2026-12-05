@@ -7,8 +7,13 @@ using i64 = long long;
 void solve() {
     ll n;
     cin >> n;
-    vector<ll> a(n);
+    vector<ll> a(n+1);
+    vector<ll> pre(n+1,0);
     for(ll i=0;i<n;i++){
+        cin >> a[i];
+        pre[i] = pre[i-1] + a[i];
+    }
+    for(ll i=1;i<=n-2;i++){
         
     }
 }
