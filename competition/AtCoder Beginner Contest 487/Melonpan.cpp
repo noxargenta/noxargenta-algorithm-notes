@@ -54,13 +54,11 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
         vis[x][y]=0;
     }
 }
-ll dfs2(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
+ll dfs2(ll x,ll y,ll ans){
     if(x==n && y==n){
-        if((ji && g[x][y]>=lastji) ||(!ji && g[x][y]>=lastou)){
-            return -1;
-        }
-        return ans+1;
+        return ans;
     }
+    ll best = inf;
     for(ll i=0;i<4;i++){
         ll xx=x+dx[i];
         ll yy=y+dy[i];
@@ -68,28 +66,7 @@ ll dfs2(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
         xx > n || yy > n){
             continue;
         }
-        vis[xx][yy]=1;
-        if(ji){
-            if(g[xx][yy] >= lastji){
-                vis[xx][yy]=0;
-                continue;
-            }
-            ll res=dfs2(xx,yy,g[xx][yy],lastou,ji^1,ans+1);
-            if(res!=-1){
-                vis[xx][yy]=0;
-                return res;
-            }
-        }else {
-            if(g[xx][yy]>=lastou){
-                vis[xx][yy]=0;
-                continue;
-            }
-            ll res=dfs2(xx,yy,lastji,g[xx][yy],ji^1,ans+1);
-            if(res!=-1){
-                vis[xx][yy]=0;
-                return res;
-            }
-        }
+        
         vis[xx][yy]=0;
     }
     return -1;
