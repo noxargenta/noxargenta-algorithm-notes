@@ -22,23 +22,19 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
             if(g[xx][yy] >= lastji){
                 continue;
             }
-            ans++;
-            ji ^=1;
-            
-
             lastji = g[xx][yy];
             
         }else {
             if(g[xx][yy]>=lastou){
                 continue;
             }
-            ans++;
-            ji^=1;
             lastou = g[xx][yy];
         }
         if(xx==n && yy==n){
             return ans+1;
         }
+        ans++;
+        ji^=1;
         vis[xx][yy] = 1;
         dfs(xx,yy,lastji,lastou,ji,ans);
     }
@@ -52,7 +48,7 @@ void solve() {
         }
     }
     vis[1][1]=1;
-    dfs(1,1,g[1][1],LLONG_MAX,0,1);
+    cout << dfs(1,1,g[1][1],LLONG_MAX,0,1);
 
 }
 
