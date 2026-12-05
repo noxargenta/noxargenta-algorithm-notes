@@ -5,6 +5,9 @@ using i64 = long long;
 #define ll long long
 #define ull unsigned long long
 void solve() {
+    ll n;
+    cin >> n;
+    
     string s;
     cin >> s;
     char last=s[0];
