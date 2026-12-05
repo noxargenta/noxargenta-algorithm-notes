@@ -11,7 +11,7 @@ void solve() {
     for(ll i=1;i<1000000;i++){
         ans+=a;
         a/=2;
-        if(ans-b>=1e-5){
+        if(ans-b>1e-5){
             cout << i <<endl;
             return;
         }
