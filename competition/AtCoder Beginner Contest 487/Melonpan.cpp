@@ -4,6 +4,7 @@ using i64 = long long;
 #define endl '\n'
 #define ll long long
 #define ull unsigned long long
+ll inf= LLONG_MAX;
 ll g[600][600];
 bool vis[600][600];
 
@@ -19,6 +20,9 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
             continue;
         }
         if(ji){
+            if(g[xx][yy] > lastji){
+                return LLONG_MAX;
+            }
             
         }
 
