@@ -21,7 +21,7 @@ void solve() {
         for(ll j=x[i]-r[i];j<=x[i]+r[i];j++){
             for(ll k=1;k<=r[i];k++){
                 if(k*k + abs(j-x[i]) * abs(j-x[i]) >r[i]*r[i])
-            }
+            
         }
     }
 
