@@ -20,9 +20,12 @@ ll dfs(ll x,ll y,ll lastji,ll lastou,bool ji,ll ans){
             continue;
         }
         if(ji){
-            if(g[xx][yy] > lastji){
+            if(g[xx][yy] >= lastji){
                 return LLONG_MAX;
             }
+            ans++;
+            ji ^=1;
+            lastji = g[xx][yy];
             
         }
 
