@@ -75,9 +75,17 @@ ll dfs2(ll x,ll y,ll ans){
                 continue;
             }
         }
+        vis[xx][yy]=1;
+        ll res = dfs2(xx,yy,ans+1);
         vis[xx][yy]=0;
+        if(res != -1){
+            best = min(best,res);
+        } 
+        if(best == inf){
+            best = -1;
+        }
     }
-    return -1;
+    return best;
 }
 void solve() {
     cin >> n;
@@ -88,7 +96,7 @@ void solve() {
         }
     }
     vis[1][1]=1;
-    cout << dfs2(1,1,g[1][1],LLONG_MAX,0,1);
+    cout << dfs2(1,1,1);
 
 }
 
