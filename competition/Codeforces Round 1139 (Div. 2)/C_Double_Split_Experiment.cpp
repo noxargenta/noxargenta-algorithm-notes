@@ -15,11 +15,16 @@ void solve() {
         pre[i] = pre[i-1] + a[i];
         mp[pre[i]]=i;
     }
+    ll ans=0;
     for(ll i=1;i<=n-2;i++){
         ll x=pre[i];
         ll sum = pre[n] - pre[i];
-        ll y=
+        ll y=sum/(1+x);
+        if(mp[pre[n]-y]!=0 && mp[pre[n]-y] > i+1){
+            ans ++ ;
+        }
     }
+    cout << ans << endl;
 }
 
 signed main() {
