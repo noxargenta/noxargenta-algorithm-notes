@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 /*### Problem Statement
 
 There is a square melon bread whose surface is divided into a grid with $N$ rows and $N$ columns.  
@@ -13,19 +11,12 @@ Takahashi starts eating the melon bread from the top-left cell and eats the cell
 
 Find the minimum possible number of cells he eats until he eats the bottom-right cell (**including** the bottom-right cell itself).  
 If it is impossible to eat the bottom-right cell while satisfying the conditions, print $-1$.*/
->>>>>>> 5e0f0aef9006bc4b50cf74733a46695843d724a6
 #include <bits/stdc++.h>
 using namespace std;
 using i64 = long long;
 #define endl '\n'
 #define ll long long
 #define ull unsigned long long
-<<<<<<< HEAD
-void solve() {
-    ll n;
-    cin >> n;
-    ll g[n+1][n+1];
-=======
 ll inf= LLONG_MAX;
 ll g[600][600];
 bool vis[600][600];
@@ -99,19 +90,14 @@ ll dfs2(ll x,ll y,ll ans){
 void solve() {
     cin >> n;
     memset(vis,0,sizeof(vis));
->>>>>>> 5e0f0aef9006bc4b50cf74733a46695843d724a6
     for(ll i=1;i<=n;i++){
         for(ll j=1;j<=n;j++){
             cin >> g[i][j];
         }
     }
-<<<<<<< HEAD
-    
-=======
     vis[1][1]=1;
     cout << dfs2(1,1,1);
 
->>>>>>> 5e0f0aef9006bc4b50cf74733a46695843d724a6
 }
 
 signed main() {
