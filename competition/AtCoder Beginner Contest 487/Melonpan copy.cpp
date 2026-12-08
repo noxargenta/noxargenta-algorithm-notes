@@ -26,13 +26,15 @@ void solve() {
             cout << dist[n][n] << endl;
             return;
         }
-        bool ou = ((x+y) %2 ==0);
+        bool ji = ((x+y) %2 ==0);
         for(ll i=0;i<4;i++){
             ll nx = dx[i] + x;
             ll ny = dy[i] + y;
             if (nx < 1 || nx > n || ny <= 0 || ny > n) continue;
             if(dist[nx][ny] != 0)continue;
-            
+            if(ji){
+                
+            }
         }
     }
 }
