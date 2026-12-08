@@ -12,7 +12,6 @@ void solve() {
     for(ll i=1;i<=n;i++){
         for(ll j=1;j<=n;j++){
             cin >> g[i][j];
-
         }
     }
     vector<vector<ll>> dist(n+1,vector<ll> (n+1,0));
