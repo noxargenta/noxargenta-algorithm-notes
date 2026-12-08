@@ -9,8 +9,8 @@ const ll dy[] = {0, 0, -1, 1};
 void solve() {
     ll n;
     cin >> n;
-    
-    ll g[n+1][n+1];
+
+    vector<vector<ll>> g(n + 1, vector<ll>(n + 1));
     for(ll i=1;i<=n;i++){
         for(ll j=1;j<=n;j++){
             cin >> g[i][j];
@@ -34,11 +34,11 @@ void solve() {
             if (nx < 1 || nx > n || ny < 1 || ny > n) continue;
             if(dist[nx][ny] != 0)continue;
             if(ji){
-                if(g[nx][ny] <= dist[x][y]){
+                if(g[nx][ny] <= g[x][y]){
                     continue;
                 }
             }else{
-                if(g[nx][ny] >= dist[x][y]){
+                if(g[nx][ny] >= g[x][y]){
                     continue;
                 }
             }
