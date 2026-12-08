@@ -33,10 +33,20 @@ void solve() {
             if (nx < 1 || nx > n || ny <= 0 || ny > n) continue;
             if(dist[nx][ny] != 0)continue;
             if(ji){
-                
+                if(g[nx][ny] <= dist[x][y]){
+                    continue;
+                }
+            }else{
+                if(g[nx][ny] >= dist[x][y]){
+                    continue;
+                }
             }
+            dist[nx][ny] = dist[x][y] + 1;
+            q.push({nx,ny});
+
         }
     }
+    cout << -1  << endl;
 }
 
 signed main() {
