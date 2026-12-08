@@ -9,7 +9,6 @@ const ll dy[] = {0, 0, -1, 1};
 void solve() {
     ll n;
     cin >> n;
-
     vector<vector<ll>> g(n + 1, vector<ll>(n + 1));
     for(ll i=1;i<=n;i++){
         for(ll j=1;j<=n;j++){
