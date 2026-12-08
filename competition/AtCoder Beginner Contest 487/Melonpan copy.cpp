@@ -15,11 +15,13 @@ void solve() {
 
         }
     }
-    vector<>
+    vector<vector<ll>> dist(n+1,vector<ll> (n+1,0));
+    dist[1][1]=1;
     queue<pair<ll,ll>> q;
     q.push({1,1});
     while(!q.empty()){
-
+        auto [x,y] = q.front();
+        
     }
 }
 
