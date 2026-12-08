@@ -34,11 +34,11 @@ void solve() {
             if (nx < 1 || nx > n || ny < 1 || ny > n) continue;
             if(dist[nx][ny] != 0)continue;
             if(ji){
-                if(g[nx][ny] <= g[x][y]){
+                if(g[nx][ny] >= g[x][y]){
                     continue;
                 }
             }else{
-                if(g[nx][ny] >= g[x][y]){
+                if(g[nx][ny] <= g[x][y]){
                     continue;
                 }
             }
