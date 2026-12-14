@@ -18,6 +18,10 @@ void solve() {
             ans = min(ans,a[i]);
         }
     }
+    if(ans==LLONG_MAX){
+        cout << -1 << endl;
+        return ;
+    }
     cout << ans  << endl;
 
 }
