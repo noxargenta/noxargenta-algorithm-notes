@@ -37,9 +37,27 @@ int  enQueue(Queue &q, elemtype &e ){
     q.elem[q.rear] = e;
     q.rear = next;
     return 1;
-    
+
 }
 
+
+
+// 三、（10分）（1）编写算法，int  indexOf(String S,String T)，
+// 在串的定长顺序存储结构上使用BF(Brute-Force)算法实现串的匹配，
+// 返回T在主串S中第一次出现的位置，其中定长顺序存储结构描述如下：
+ #define MAXSTRLEN 255   //用户可在255以内定义最大串长
+typedef struct{
+    char ch [MAXSTRLEN];
+    int length;
+}String
+
+int  indexOf(String S,String T){
+    int l,r;
+    int MAXX = 255;
+    for(int i=0;i<S.length - T){
+        
+    }
+}
 
 
 
