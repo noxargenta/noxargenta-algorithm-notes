@@ -7,5 +7,11 @@ typedef struct Node
 
 int Insert(LinkList &L,int x)
 {
-    while(L -> next != nullptr || x<)
+    while(L != nullptr || x< (L -> next) -> data){
+        L = L->next;
+        if(x>=L->data){
+            
+        }
+
+    }
 }
