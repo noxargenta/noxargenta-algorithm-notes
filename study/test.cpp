@@ -29,16 +29,12 @@ typedef  struct
 {  elemtype elem[maxsize];
     int front,rear;
 }Queue;
-int  enQueue(Queue &Q, elemtype &e ){
-    if(Q.rear-1 >= maxsize){
+int  enQueue(Queue &q, elemtype &e ){
+    int next = (q.rear + 1) % maxsize; 
+    if(next == q.front){
         return 0;
     }
-
-    Q.rear ++;
-    Q.elem[Q.rear] = e;
-    return 1;
-    
-
+    q.elem[]
 }
 
 
