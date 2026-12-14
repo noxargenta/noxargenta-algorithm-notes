@@ -12,5 +12,29 @@ int  pop(Stack &S, elemtype &e) { // e用于保存出栈元素
     e=S.elem[S.top];
     S.top--;
     return 1;
-    
+
 }
+
+
+
+
+
+
+/* (2) 实现循环队列的入队操作int  
+enQueue(Queue &Q, elemtype &e )（8分）
+循环队列的结构如下： */
+#define maxsize 100
+typedef int elemtype;
+typedef  struct
+{  elemtype elem[maxsize];
+   int front,rear;
+}Queue;
+int  enQueue(Queue &Q, elemtype &e ) //  e是要入队的元素
+{
+
+
+}
+
+
+
+
