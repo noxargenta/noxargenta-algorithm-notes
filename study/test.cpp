@@ -56,8 +56,12 @@ int  indexOf(String S,String T){
     int MAXX = 255;
     for(i=0;i<S.length - T;i++){
         j=0;
-        while(j<T.length && T.ch[j] == )
+        while(j<T.length && T.ch[j] == S.ch[i+j]){
+            j++;
+        }
+        if(j == T.length) return i+1;
     }
+    return -1;
 }
 
 
