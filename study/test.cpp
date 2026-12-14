@@ -52,10 +52,11 @@ typedef struct{
 }String
 
 int  indexOf(String S,String T){
-    int l,r;
+    int i,j;
     int MAXX = 255;
-    for(int i=0;i<S.length - T){
-        
+    for(i=0;i<S.length - T;i++){
+        j=0;
+        while(j<T.length && T.ch[j] == )
     }
 }
 
