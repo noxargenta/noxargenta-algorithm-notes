@@ -5,8 +5,12 @@
 typedef int elemtype;
 typedef struct node
 {  elemtype elem[maxsize];
-   int top;
+   int top;// top 表示下标
 }Stack;
 int  pop(Stack &S, elemtype &e) { // e用于保存出栈元素
-    if()
+    if(S.top == -1) return 0;
+    e=S.elem[S.top];
+    S.top--;
+    return 1;
+    
 }
