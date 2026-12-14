@@ -1,20 +1,12 @@
+// 二、（15分）编写算法实现如下功能：
+// (1) （7分）实现顺序栈的出栈操作int  
+//pop(Stack &S, elemtype &e)，顺序栈结构如下：
+#define maxsize 100
 typedef int elemtype;
-typedef struct Node
-{
-   elemtype data;
-   struct Node *next;
-}Node,*LinkList;
-
-int Insert(LinkList &L,int x)
-{
-    Node* p = L;
-    while(p->next!=nullptr && (p->next->data) <= x){
-        p = p->next;
-    }
-    Node *tmp = new Node;
-    
-    tmp->data = x;
-    tmp->next = p->next;
-    p->next = tmp;
-    return 1;
+typedef struct node
+{  elemtype elem[maxsize];
+   int top;
+}Stack;
+int  pop(Stack &S, elemtype &e) { // e用于保存出栈元素
+    if()
 }
