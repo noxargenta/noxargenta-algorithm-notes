@@ -34,7 +34,10 @@ int  enQueue(Queue &q, elemtype &e ){
     if(next == q.front){
         return 0;
     }
-
+    q.elem[q.rear] = e;
+    q.rear = next;
+    return 1;
+    
 }
 
 
