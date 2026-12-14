@@ -27,11 +27,17 @@ enQueue(Queue &Q, elemtype &e )（8分）
 typedef int elemtype;
 typedef  struct
 {  elemtype elem[maxsize];
-   int front,rear;
+    int front,rear;
 }Queue;
-int  enQueue(Queue &Q, elemtype &e ) //  e是要入队的元素
-{
+int  enQueue(Queue &Q, elemtype &e ){
+    if(Q.rear-1 >= maxsize){
+        return 0;
+    }
 
+    Q.rear ++;
+    Q.elem[Q.rear] = e;
+    return 1;
+    
 
 }
 
