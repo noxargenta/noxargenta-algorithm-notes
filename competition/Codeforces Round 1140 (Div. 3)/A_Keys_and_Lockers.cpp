@@ -13,13 +13,13 @@ void solve() {
 
     for(ll i=0;i<n;i++){
         cin >> a[i];
-        if(a[i] % 3 == 0 || (a[i]+1) % 3 == 0){
+        if((a[i]-1) % 3 == 0 || (a[i]) % 3 == 0){
             now = a[i];
             ans = min(ans,a[i]);
         }
     }
-    cout << ans + 1 << endl;
-    
+    cout << ans  << endl;
+
 }
 
 signed main() {
