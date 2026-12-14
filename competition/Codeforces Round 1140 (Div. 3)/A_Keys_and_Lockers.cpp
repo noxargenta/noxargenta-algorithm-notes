@@ -8,17 +8,18 @@ void solve() {
     ll n;
     cin >> n;
     vector<ll> a(n+1);
-    ll ans= -1;
+    ll ans= LLONG_MAX;
     ll now = LLONG_MAX;
 
     for(ll i=0;i<n;i++){
         cin >> a[i];
         if(a[i] % 3 == 0 || (a[i]+1) % 3 == 0){
             now = a[i];
-            ans = 
+            ans = min(ans,a[i]);
         }
     }
-
+    cout << ans + 1 << endl;
+    
 }
 
 signed main() {
