@@ -59,7 +59,7 @@ int  indexOf(String S,String T){
         while(j<T.length && T.ch[j] == S.ch[i+j]){
             j++;
         }
-        if(j == T.length) return i+1;
+        if(j == T.length) return i; //返回的是下标而不是第几个字符
     }
     return -1;
 }
