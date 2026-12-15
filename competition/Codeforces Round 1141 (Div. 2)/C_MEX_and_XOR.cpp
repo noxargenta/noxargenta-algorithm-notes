@@ -9,7 +9,7 @@ void solve() {
     cout << ans << endl;
     for(ll i=1;i<=100;i++){
         ans ^= i;
-        cout << endl;
+        cout << ans << endl;
     }
 }
 
