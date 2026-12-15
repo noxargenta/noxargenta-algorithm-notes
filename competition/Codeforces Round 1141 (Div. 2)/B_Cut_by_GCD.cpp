@@ -20,8 +20,16 @@ void solve() {
         bool db = (b%i==0);
         if(da!=db)ans = min(ans,i);
         if(da){
-            ll x = a/i;
-            
+            ll j = a/i;
+            if(b % j != 0 ){
+                ans = min(ans,j);
+            }
+        }
+        if(db){
+            ll j = b/i;
+            if(a%j!=0){
+                ans = min(ans,j);
+            }
         }
     }
     cout << ans << endl;
