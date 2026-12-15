@@ -9,8 +9,25 @@ void solve() {
     cin >> a >>b;
     if(a==b){
         cout << -1 << endl;
+        return;
     }
-    ll aa = 
+    ll ans = max(a,b);
+    if(a>b){
+        swap(a,b);
+    }
+    for(ll i=0;i *i < b;i++){
+        ll ok=0;
+        if(a%i==0 ){
+            ok++;
+        }
+        if(b%i==0){
+            ok++;
+        }
+        if(ok==1){
+            ans = i;
+        }
+    }
+    cout << ans << endl;
 }
 
 signed main() {
@@ -22,5 +39,4 @@ signed main() {
     while(_--) {
         solve();
     }
-    return 0;
 }
