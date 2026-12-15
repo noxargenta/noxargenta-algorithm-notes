@@ -15,7 +15,7 @@ void solve() {
     if(a>b){
         swap(a,b);
     }
-    for(ll i=1;i *i < b;i++){
+    for(ll i=1;i *i <= b;i++){
         bool da = (a%i==0);
         bool db = (b%i==0);
         if(da!=db)ans = min(ans,i);
