@@ -6,7 +6,7 @@ using i64 = long long;
 #define ull unsigned long long
 void solve() {
     ll a,b;
-    cin >> a >>b;
+    cin >> a >> b;
     if(a==b){
         cout << -1 << endl;
         return;
@@ -15,7 +15,7 @@ void solve() {
     if(a>b){
         swap(a,b);
     }
-    for(ll i=0;i *i < b;i++){
+    for(ll i=1;i *i < b;i++){
         ll ok=0;
         if(a%i==0 ){
             ok++;
@@ -25,6 +25,7 @@ void solve() {
         }
         if(ok==1){
             ans = i;
+            break;
         }
     }
     cout << ans << endl;
