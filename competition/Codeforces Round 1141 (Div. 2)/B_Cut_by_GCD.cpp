@@ -16,15 +16,8 @@ void solve() {
         swap(a,b);
     }
     for(ll i=1;i *i < b;i++){
-        ll ok=0;
-        if(a%i==0 ){
-            ok++;
-        }
-        if(b%i==0){
-            ok++;
-        }
-        if(ok==1){
-            ans = i;
+        if(__gcd(a,i) != __gcd(b,i)){
+            ans = min(ans,i);
             break;
         }
     }
