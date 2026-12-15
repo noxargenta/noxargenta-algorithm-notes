@@ -16,9 +16,12 @@ void solve() {
         swap(a,b);
     }
     for(ll i=1;i *i < b;i++){
-        if(__gcd(a,i) != __gcd(b,i)){
-            ans = min(ans,i);
-            break;
+        bool da = (a%i==0);
+        bool db = (b%i==0);
+        if(da!=db)ans = min(ans,i);
+        if(da){
+            ll x = a/i;
+            
         }
     }
     cout << ans << endl;
