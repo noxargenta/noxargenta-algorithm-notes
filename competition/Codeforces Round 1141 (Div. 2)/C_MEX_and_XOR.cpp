@@ -6,11 +6,11 @@ using i64 = long long;
 #define ull unsigned long long
 void solve() {
     ll ans =0;
-    cout << ans << endl;
-    for(ll i=1;i<=100;i++){
-        ans ^= i;
-        cout << ans << endl;
-    }
+    ll a;
+    cin >> a;
+    if((a+1)%4==0){
+        cout << 0 << endl;
+    }else if()
 }
 
 signed main() {
@@ -18,7 +18,7 @@ signed main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int _ = 1;
-    // cin >> _;
+    cin >> _;
     while(_--) {
         solve();
     }
