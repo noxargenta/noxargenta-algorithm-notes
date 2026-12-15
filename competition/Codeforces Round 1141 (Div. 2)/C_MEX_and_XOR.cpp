@@ -10,7 +10,11 @@ void solve() {
     cin >> a;
     if((a+1)%4==0){
         cout << 0 << endl;
-    }else if()
+    }else if(a%4 == 0 || a== 1){
+        cout << 1 << endl;
+    }else {
+        
+    }
 }
 
 signed main() {
