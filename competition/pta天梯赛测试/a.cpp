@@ -14,7 +14,7 @@ void solve() {
     ll h,w,r,d;
     cin >> h >> w >> r >> d;
 
-    for(ll i = d;i<)
+    for(ll i = d;i<h+)
 }
 
 signed main() {
