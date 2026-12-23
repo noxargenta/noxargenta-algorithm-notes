@@ -14,7 +14,17 @@ void solve() {
     ll h,w,r,d;
     cin >> h >> w >> r >> d;
 
-    for(ll i = d;i<h+)
+    for(ll i = d;i<h+d;i++){
+
+        for(ll j = r;j<h+r;j++){
+            if(i>=n || j >= m){
+                cout << "*";
+                continue;
+            }
+            cout << g[i][j];
+        }
+        cout << endl;
+    }
 }
 
 signed main() {
