@@ -16,7 +16,7 @@ void solve() {
 
     for(ll i = d;i<h+d;i++){
 
-        for(ll j = r;j<h+r;j++){
+        for(ll j = r;j<w+r;j++){
             if(i>=n || j >= m){
                 cout << "*";
                 continue;
