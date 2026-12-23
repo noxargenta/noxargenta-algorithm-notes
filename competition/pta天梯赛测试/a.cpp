@@ -11,7 +11,10 @@ void solve() {
     for(ll i=0;i<n;i++){
         cin >> g[i];
     }
-    
+    ll h,w,r,d;
+    cin >> h >> w >> r >> d;
+
+    for(ll i = d;i<)
 }
 
 signed main() {
