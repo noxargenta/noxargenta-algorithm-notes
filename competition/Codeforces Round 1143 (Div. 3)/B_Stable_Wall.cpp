@@ -23,7 +23,7 @@ void solve() {
     });
     for(ll j=0;j<m;j++){
         bool ok=0;
-        for(ll i = n;i>=0;i--){
+        for(ll i = n-1;i>=0;i--){
             if(s[i].first[j]=='.'){
                 ok=1;
                 continue;
