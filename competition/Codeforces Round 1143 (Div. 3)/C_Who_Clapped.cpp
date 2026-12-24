@@ -38,7 +38,11 @@ void solve() {
             R[i] = i;
         }
     }
-    
+    vector<ll> maxx(n+1);
+    for(ll i=1;i<=n;i++){
+        maxx[L[i]] = max(maxx[L[i]],R[i]);
+        
+    }
 }
 
 signed main() {
