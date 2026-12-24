@@ -40,13 +40,13 @@ void solve() {
         }
     }
     ll pos = 1;
-    ll ptr = 1;
+    ll p = 1;
     ll ans=0;
     while(pos<=n){
         ll far = pos-1;
-        while(ptr<=n && L[ptr]<=pos){
-            far = max(far,R[ptr]);
-            ptr++;
+        while(p<=n && L[p]<=pos){
+            far = max(far,R[p]);
+            p++;
         }
         
     }
