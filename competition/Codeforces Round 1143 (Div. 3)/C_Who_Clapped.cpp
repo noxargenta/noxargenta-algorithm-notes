@@ -48,7 +48,7 @@ void solve() {
             far = max(far,R[ptr]);
             ptr++;
         }
-
+        
     }
 }
 
