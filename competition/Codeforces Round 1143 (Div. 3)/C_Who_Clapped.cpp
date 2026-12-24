@@ -18,6 +18,7 @@ void solve() {
     }
     if (ok == 0) {
         cout << -1 << '\n';
+        return;
     }
     vector<ll> L(n+1),R(n+1);
     L[0]=0;
@@ -31,14 +32,24 @@ void solve() {
     }
 
     R[n] = n;
-    for(ll i=n-1;i>=0;i--){
+    for(ll i=n-1;i>=1;i--){
         if(a[i] == a[i+1] -1){
             R[i] = R[i+1];
         }else {
             R[i] = i;
         }
     }
-    
+    ll pos = 1;
+    ll ptr = 1;
+    ll ans=0;
+    while(pos<=n){
+        ll far = pos-1;
+        while(ptr<=n && L[ptr]<=pos){
+            far = max(far,R[ptr]);
+            ptr++;
+        }
+
+    }
 }
 
 signed main() {
