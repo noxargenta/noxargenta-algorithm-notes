@@ -7,7 +7,7 @@ using i64 = long long;
 void solve() {
     ll n;
     cin >> n;
-    
+
     vector<ll> a(n+1);
     for(ll i=1;i<=n;i++){
         cin >> a[i];
@@ -58,6 +58,7 @@ void solve() {
         }
         if(r<p){
             cout << -1 << endl;
+            return;
         }
         ans++;
         p = r+1;
