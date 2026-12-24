@@ -6,6 +6,8 @@ using i64 = long long;
 #define ull unsigned long long
 void solve() {
     ll n;
+    cin >> n;
+    
     vector<ll> a(n+1);
     for(ll i=1;i<=n;i++){
         cin >> a[i];
@@ -23,7 +25,7 @@ void solve() {
     vector<ll> L(n+1),R(n+1);
     L[0]=0;
     L[1]=1;
-    for(ll i=1;i<=n;i++){
+    for(ll i=2;i<=n;i++){
         if(a[i] == a[i-1]-1){
             L[i] = L[i-1];
         }else {
