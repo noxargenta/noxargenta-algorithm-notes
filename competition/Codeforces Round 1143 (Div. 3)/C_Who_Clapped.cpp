@@ -45,7 +45,14 @@ void solve() {
     for(ll i=1;i<n;i++){
         maxx[i] = max(maxx[i],maxx[i-1]);
     }
-    
+    ll i=0;
+    ll ans=0;
+    while(i<=n){
+        ans++;
+        i = maxx[i] +1;
+
+    }
+    cout << ans << endl;
 }
 
 signed main() {
