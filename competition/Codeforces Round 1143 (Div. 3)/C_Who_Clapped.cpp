@@ -39,17 +39,29 @@ void solve() {
             R[i] = i;
         }
     }
-    ll pos = 1;
-    ll p = 1;
-    ll ans=0;
-    while(pos<=n){
-        ll far = pos-1;
-        while(p<=n && L[p]<=pos){
-            far = max(far,R[p]);
-            p++;
-        }
-        
+    vector<pair<ll,ll>> pa;
+    for(ll i=1;i<=n;i++){
+        pa.push_back({L[i],R[i]});
+
     }
+    sort(pa.begin(),pa.end());
+    ll p=1;
+    ll i=0;
+    ll ans=0;
+    while(p<=n){
+        ll r=p-1;
+        while(i<n && pa[i].first<=p){
+            r= max(r,pa[i].second);
+            i++;
+        }
+        if(r<p){
+            cout << -1 << endl;
+        }
+        ans++;
+        p = r+1;
+
+    }
+    cout << ans << endl;
 }
 
 signed main() {
